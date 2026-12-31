@@ -1,0 +1,79 @@
+{
+  "schema": "dawn.plan-preview.v1",
+  "scenario": "hypothetical-review-cleared",
+  "input_sha256": "781f77d779b1ef6aa6dc8ce3f4c7bfbf904c21dfe269d339b69c291e77addf0f",
+  "budget_units": 7,
+  "projected_units": 7,
+  "unallocated_units": 0,
+  "counts": {
+    "projected": 3,
+    "review_pending": 0,
+    "waiting_dependency": 0,
+    "budget_hold": 2
+  },
+  "tasks": [
+    {
+      "id": "approval",
+      "title": "Review proposed integration",
+      "depends_on": [],
+      "estimated_units": 2,
+      "review_required": true,
+      "forecast": "projected",
+      "waiting_on": [],
+      "projected_sequence": 1,
+      "real_execution": "not_run"
+    },
+    {
+      "id": "docs",
+      "title": "Prepare project docs",
+      "depends_on": [],
+      "estimated_units": 3,
+      "review_required": false,
+      "forecast": "projected",
+      "waiting_on": [],
+      "projected_sequence": 2,
+      "real_execution": "not_run"
+    },
+    {
+      "id": "integration",
+      "title": "Integration follow-up",
+      "depends_on": [
+        "approval"
+      ],
+      "estimated_units": 2,
+      "review_required": false,
+      "forecast": "projected",
+      "waiting_on": [],
+      "projected_sequence": 3,
+      "real_execution": "not_run"
+    },
+    {
+      "id": "tests",
+      "title": "Plan separate test coverage",
+      "depends_on": [
+        "docs"
+      ],
+      "estimated_units": 3,
+      "review_required": false,
+      "forecast": "budget_hold",
+      "waiting_on": [],
+      "projected_sequence": null,
+      "real_execution": "not_run"
+    },
+    {
+      "id": "polish",
+      "title": "Optional polish",
+      "depends_on": [],
+      "estimated_units": 3,
+      "review_required": false,
+      "forecast": "budget_hold",
+      "waiting_on": [],
+      "projected_sequence": null,
+      "real_execution": "not_run"
+    }
+  ],
+  "provider_calls": 0,
+  "actual_approvals": 0,
+  "actual_tasks_executed": 0,
+  "scope": "hypothetical metadata forecast only; estimates are not observed costs or permission"
+}
