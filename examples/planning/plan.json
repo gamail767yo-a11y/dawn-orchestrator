@@ -1,0 +1,44 @@
+{
+  "budget_units": 7,
+  "tasks": [
+    {
+      "id": "approval",
+      "title": "Review proposed integration",
+      "depends_on": [],
+      "estimated_units": 2,
+      "review_required": true
+    },
+    {
+      "id": "docs",
+      "title": "Prepare project docs",
+      "depends_on": [],
+      "estimated_units": 3,
+      "review_required": false
+    },
+    {
+      "id": "integration",
+      "title": "Integration follow-up",
+      "depends_on": [
+        "approval"
+      ],
+      "estimated_units": 2,
+      "review_required": false
+    },
+    {
+      "id": "tests",
+      "title": "Plan separate test coverage",
+      "depends_on": [
+        "docs"
+      ],
+      "estimated_units": 3,
+      "review_required": false
+    },
+    {
+      "id": "polish",
+      "title": "Optional polish",
+      "depends_on": [],
+      "estimated_units": 3,
+      "review_required": false
+    }
+  ]
+}

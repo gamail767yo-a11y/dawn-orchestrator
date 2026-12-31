@@ -12,6 +12,27 @@ DAWN is a local-first, fail-closed control plane for coordinating coding-agent w
 
 [Watch the walkthrough (MP4)](media/dawn-walkthrough.mp4) · [English captions](media/dawn-walkthrough.en.srt) · [Quickstart](#60-second-quickstart) · [Protocol scope](docs/codex-native-preflight-v06.md) · [Independent review](V06-INDEPENDENT-REVIEW.md)
 
+## New: preview your own overnight task plan (v0.7 candidate)
+
+**Plan before you pay or run.** Bring your own dependency list and estimated work units. See which tasks could fit an independent branch when a review is pending, which depend on it, and which no longer fit your estimated budget. No model, account, repository inspection, or provider call is needed.
+
+```sh
+git clone https://github.com/gamail767yo-a11y/dawn-orchestrator.git
+cd dawn-orchestrator
+python -m dawn.plan_preview example > my-plan.json
+python -m dawn.plan_preview inspect my-plan.json --format html > plan-preview.html
+```
+
+On Linux/macOS, open `plan-preview.html` locally. Edit the new JSON plan with your own non-sensitive task titles, dependencies and estimates. Compare a separate hypothetical scenario (not an approval):
+
+```sh
+python -m dawn.plan_preview inspect my-plan.json --scenario hypothetical-review-cleared
+```
+
+[Example input](examples/planning/plan.json) · [Pending-review forecast](examples/planning/review-pending.json) · [Hypothetical cleared-review forecast](examples/planning/review-cleared.json) · [HTML report (download, then open)](examples/planning/plan-preview.html) · [Plan schema and boundaries](docs/plan-preview.md)
+
+Actual five-task example: 2 tasks in the projected sequence, 1 review pending, 1 dependency wait, 1 budget hold and 6/7 estimated units reserved **in the forecast only**. All real tasks remain unrun; provider calls and actual approvals are zero. This is a planning tool, not a live agent runner. It does not authenticate approval or predict actual token cost.
+
 ## 60-second quickstart
 
 Prerequisites: Python 3.12+ and Git. Use a new, disposable directory. No account, token or paid calls are required.
