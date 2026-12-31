@@ -1,27 +1,16 @@
 # DAWN Orchestrator
 
-**Run a night shift with evidence, not blind trust.**
+**One approval shouldn't stall the entire night shift.**
 
-Local-first, fail-closed control plane for coordinating coding-agent work. Independent tasks can advance while a native approval waits. Every result carries its scope, checkpoint, and evidence instead of an unsupported "done".
+DAWN is a local-first, fail-closed control plane for coordinating coding-agent work. Park an approval without stalling independent tasks, preserve scoped checkpoints and evidence, and distinguish verified work from an unsupported "done".
 
 > **v0.6 schema preview — offline only.** DAWN does not currently run a live Codex or Claude session, authorize provider actions, send Telegram messages, or merge real projects. Production isolation is HOLD. The preview is intentionally useful without credentials or third-party APIs.
 
+**Actual offline fixture: 1 blocked · 1 verified fixture · 1 pending · 0 provider calls.** The independent successful task verifies a pinned fixture file; the blocked permission and dependent task remain unresolved.
+
+[![DAWN walkthrough: actual local fixture result showing independent progress and a parked approval](media/preview.png)](media/dawn-walkthrough.mp4)
+
 [Watch the walkthrough (MP4)](media/dawn-walkthrough.mp4) · [English captions](media/dawn-walkthrough.en.srt) · [Quickstart](#60-second-quickstart) · [Protocol scope](docs/codex-native-preflight-v06.md) · [Independent review](V06-INDEPENDENT-REVIEW.md)
-
-![DAWN walkthrough: verified offline fixture](media/preview.png)
-
-## The problem
-
-An overnight agent asks for a permission, stops an entire queue, repeats work after an interruption, or reports completion without verified evidence. DAWN separates those questions:
-
-| Capability | What this preview verifies |
-| --- | --- |
-| Queue | Dependencies, queued work, independent progress and parked approvals |
-| Recovery | Durable run IDs, stale-event protection, no automatic retry of unknown side effects |
-| Budget | Explicit reservations, observed units and unknown costs |
-| Evidence | Commit-bound checks and receipts; unverified results aren't acceptance |
-| Codex schema | Selected metadata of the installed version, exact-pinned schema and fail-closed requests |
-| Morning report | Local, responsive dashboard and an explicitly unsent Telegram preview |
 
 ## 60-second quickstart
 
@@ -46,6 +35,19 @@ python -m dawn.demo --output ./new-demo-run
 ```
 
 The output includes a local HTML report and an **unsent** Telegram preview. Never put a real token in these files.
+
+## The problem
+
+An overnight agent asks for a permission, stops an entire queue, repeats work after an interruption, or reports completion without verified evidence. DAWN separates those questions:
+
+| Capability | What this preview verifies |
+| --- | --- |
+| Queue | Dependencies, queued work, independent progress and parked approvals |
+| Recovery | Durable run IDs, stale-event protection, no automatic retry of unknown side effects |
+| Budget | Explicit reservations, observed units and unknown costs |
+| Evidence | Commit-bound checks and receipts; unverified results aren't acceptance |
+| Codex schema | Selected metadata of the installed version, exact-pinned schema and fail-closed requests |
+| Morning report | Local, responsive dashboard and an explicitly unsent Telegram preview |
 
 ## Inspect the installed Codex schema contract
 
@@ -74,6 +76,14 @@ The prior source and evidence are preserved; `README-pre-publication.md` holds t
 - Real deployment requires positively verified execution isolation and a protected supervisor, provider transport, authorized account and independent durable anchor.
 
 See [security policy](SECURITY.md), [contributing](CONTRIBUTING.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Related independent tools
+
+These original Said Dev Labs projects explore adjacent reliability problems. They are separate offline/local previews, not integrated DAWN components.
+
+- [Workspace Governor](https://github.com/gamail767yo-a11y/workspace-governor): synthetic scheduling and actual owned-process resource observations.
+- [Review Capsule](https://github.com/gamail767yo-a11y/review-capsule): selected artifact integrity and same-computer interrupted-transfer recovery.
+- [Hook Signal Contract](https://github.com/gamail767yo-a11y/hook-signal-contract): local hook capture, modeled routing and matched synthetic receipt evidence.
 
 ## License
 
