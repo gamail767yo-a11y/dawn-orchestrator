@@ -1,0 +1,25 @@
+{
+  "kind": "actual_redacted_fixed_fixture_observation",
+  "candidate": {
+    "backend": "bubblewrap",
+    "installed": true,
+    "candidate_ready": true,
+    "reason": "Candidate found; real isolation not yet verified"
+  },
+  "result": {
+    "backend": "bubblewrap",
+    "status": "unavailable",
+    "reason": "Host policy blocks sandbox network-namespace setup (NETLINK_ROUTE: Operation not permitted)",
+    "exit_code": 1,
+    "fixture_verified": false,
+    "live_ready": false,
+    "checks": [],
+    "child_started": false
+  },
+  "worktree_unchanged": true,
+  "original_note_unchanged": true,
+  "real_coding_agent_started": false,
+  "provider_model_requested": false,
+  "network_egress_tested": false,
+  "provenance": "Redacted summary of the actual local runtime.readiness tool result; not raw subprocess logs or authenticated host attestation."
+}

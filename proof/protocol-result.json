@@ -1,0 +1,20 @@
+{
+  "mode": "official_generated_schema_offline_inspection",
+  "cli_version": "0.172.0-alpha.2",
+  "schema_matches_recorded_binary": true,
+  "client_request_count": 110,
+  "preview_supported_notifications": [
+    "turn/completed",
+    "turn/started"
+  ],
+  "preview_supported_requests": [
+    "item/commandExecution/requestApproval",
+    "item/fileChange/requestApproval",
+    "item/permissions/requestApproval",
+    "item/tool/requestUserInput"
+  ],
+  "full_protocol_validated": false,
+  "live_ready": false,
+  "live_session_observed": false,
+  "authorized": false
+}

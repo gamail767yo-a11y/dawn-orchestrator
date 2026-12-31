@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-{{SCRIPT_HASH}}'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dawn · Night shift</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M4 23h28M8 26h20M13 29h10" stroke="currentColor" fill="none" stroke-linecap="round"/><path d="M8 21a10 10 0 0 1 20 0" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></div><div>Dawn<span>night shift</span></div></div>
+    <nav aria-label="Workspace views"><p class="eyebrow navlabel">WORKSPACE</p>
+      <button type="button" class="navitem active" data-view="evening" aria-current="page"><span aria-hidden="true">▤</span> Shift queue</button>
+      <button type="button" class="navitem" data-view="morning"><span aria-hidden="true">◒</span> Morning brief</button>
+    </nav>
+    <section class="rail-status"><span class="eyebrow">DEVICE</span><div><span class="dot"></span> Local snapshot</div><small>Offline · read-only</small></section>
+    <div class="rail-footer">No live provider<br>No external messages</div>
+  </aside>
+  <main class="main">
+    <header class="top"><div><span class="eyebrow">DAWN WORKSPACE</span><span class="separator"> / </span><span id="breadcrumb">Shift queue</span></div><span class="modepill" id="mode">Offline snapshot</span></header>
+    <div id="evening" class="view">
+      <section class="page-intro"><div><p class="eyebrow accent">NIGHT OPERATIONS</p><h1>Let the work run.<br>Keep control.</h1><p class="lede">The shift, the blockers and the next decision in one place.</p></div><div class="nightmark" aria-hidden="true"><i></i><i></i><i></i><b>✳</b></div></section>
+      <div class="snapshot-strip"><span><span class="dot"></span> <strong id="snapshot-status">Snapshot only</strong></span><span id="run-label">Run unavailable</span><button type="button" class="button outline" data-action="stop">Preview stop</button></div>
+      <section class="metrics" id="metrics" aria-label="Shift metrics"></section>
+      <div class="columns">
+        <section class="panel queue-panel"><header class="panel-head"><div><p class="eyebrow">TASKS</p><h2>Shift queue</h2></div><span id="queue-count" class="muted mono" aria-live="polite"></span></header>
+          <div class="filters" role="group" aria-label="Filter tasks" id="filters">
+            <button type="button" class="chip selected" data-filter="all" aria-pressed="true">All</button><button type="button" class="chip" data-filter="review" aria-pressed="false">Needs review</button><button type="button" class="chip" data-filter="ready" aria-pressed="false">Reported / verified</button>
+          </div>
+          <div id="queue" class="queue"></div>
+        </section>
+        <section class="panel task-panel" id="task-panel" aria-label="Selected task details"></section>
+      </div>
+    </div>
+    <div id="morning" class="view" hidden>
+      <section class="morning-hero"><div class="morning-copy"><p class="eyebrow">COFFEE BRIEF</p><h1>Good morning.<br>Here's the shift.</h1><p class="lede">Inspect proof, resolve blockers, then decide. No claims without evidence.</p></div><svg class="sun" aria-hidden="true" viewBox="0 0 280 190" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#a79468" opacity=".65"><circle cx="191" cy="159" r="117"/><circle cx="191" cy="159" r="91"/><circle cx="191" cy="159" r="68"/></g><path d="M140 159a51 51 0 1 1 102 0" fill="#f4b869"/><path d="M0 163h280m-212 9h194m-157 9h125" stroke="#d5c59b" fill="none"/></svg></section>
+      <section class="metrics" id="morning-metrics" aria-label="Morning metrics"></section>
+      <div class="columns morning-columns">
+        <section class="panel" id="morning-tasks"><header class="panel-head"><div><p class="eyebrow">ACCEPTANCE</p><h2>Proof ledger</h2></div><span class="eyebrow">BLOCKERS FIRST</span></header><p class="panel-note" id="evidence-note"></p><div id="proof-list"></div></section>
+        <aside class="panel brief-side"><p class="eyebrow">REVIEW</p><h2>Decision desk</h2><p>Review the exact task, revision and evidence. A local preview never merges or discards code.</p><div id="morning-actions"></div><div class="brief-divider"></div><p class="eyebrow">DELIVERY</p><h3>Quiet hours</h3><p>Routine alerts are designed to queue during sleep. No Telegram connection or live delivery configured.</p><div class="connection"><span>Telegram</span><span>Not connected</span></div><div class="connection"><span>Voice</span><span>Not connected</span></div></aside>
+      </div>
+    </div>
+    <footer>DAWN · Local preview &nbsp; <span>Worktree or report metadata only. No live authentication or execution.</span></footer>
+  </main>
+</div>
+<dialog id="preview"><div><p class="eyebrow accent">OFFLINE INTENT PREVIEW</p><h2 id="dialog-title">Review action</h2><p id="dialog-explanation"></p><pre id="dialog-target"></pre><p class="muted">Nothing has changed. A future live adapter would need to authenticate the owner, verify fresh state and request exact approval.</p><button type="button" id="close-preview" class="button solid">Close preview</button></div></dialog>
+<noscript><p class="noscript">Enable JavaScript to inspect this local report. The application does not send data or run commands.</p></noscript>
+<script id="app-data" type="application/json">{{DATA}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

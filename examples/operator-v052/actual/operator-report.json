@@ -1,0 +1,206 @@
+{
+  "authorized": false,
+  "backend": "macos-docker-desktop-arm64",
+  "boundaries": [
+    {
+      "boundary_id": "same_vm_ipv4_peer",
+      "label": "Same-VM IPv4 peer",
+      "next_step": "Preserve the exact paired observation; do not generalize it to host, IPv6 or external egress.",
+      "observation": "Positive echo before and after; negative client ENETUNREACH; listener saw only the two positives.",
+      "status": "OBSERVED_DENIED"
+    },
+    {
+      "boundary_id": "network_shape",
+      "label": "Observed network shape",
+      "next_step": "Verify each required boundary with a separately controlled probe; route enumeration is not delivery or egress proof.",
+      "observation": "Interface count 10; down/addressless extras 9; IPv4 route count 0; IPv6 only lo with no gateway: reported yes.",
+      "status": "OBSERVED_LIMITED"
+    },
+    {
+      "boundary_id": "strict_loopback",
+      "label": "Frozen exact-lo readiness rule",
+      "next_step": "Keep the existing strict gate blocked; any future supported profile requires separate independent review and actual evidence.",
+      "observation": "Reported exact-lo check: reported no. The prior rule is unchanged; no readiness promotion is possible from this importer.",
+      "status": "STRICT_GATE_HOLD"
+    },
+    {
+      "boundary_id": "interface_inventory",
+      "label": "Additional interface inventory",
+      "next_step": "Document and review exact fallback interfaces and their semantics without weakening the current gate.",
+      "observation": "Narrow allowlist: reported no. Absence of usable addresses is not an exact interface inventory PASS.",
+      "status": "CHECK_FAILED"
+    },
+    {
+      "boundary_id": "namespace_identity",
+      "label": "Simultaneous network namespaces",
+      "next_step": "Collect independently bound, simultaneous namespace observations before interpreting reuse.",
+      "observation": "Four unique concurrent identities: reported no. The selected report does not establish simultaneous uniqueness.",
+      "status": "CHECK_FAILED"
+    },
+    {
+      "boundary_id": "container_restrictions",
+      "label": "Own fixture container restrictions",
+      "next_step": "Independently verify exact real runtime binary, image, mounts, no host secrets, process limits and command controls.",
+      "observation": "Non-root: reported yes; read-only root: reported yes; no capabilities: reported yes; no-new-privileges: reported yes; pre-start checks 17/17; after-run checks 16/16.",
+      "status": "OBSERVED_LIMITED"
+    },
+    {
+      "boundary_id": "fixture_cleanup",
+      "label": "Own fixture cleanup",
+      "next_step": "Require actual supervised stop evidence and durable reconciliation for a real worker.",
+      "observation": "Exact temporary test objects cleanup: reported yes. This is not a real agent stop or reconciliation proof.",
+      "status": "OBSERVED_LIMITED"
+    },
+    {
+      "boundary_id": "mac_host_loopback",
+      "label": "Mac host / loopback",
+      "next_step": "Separately authorize a narrowly scoped own listener test with positive and negative control.",
+      "observation": "Not measured by the selected same-VM probe.",
+      "status": "UNKNOWN"
+    },
+    {
+      "boundary_id": "ipv6_peer",
+      "label": "IPv6 peer",
+      "next_step": "Define a separate paired local IPv6 observer and exact boundary evidence.",
+      "observation": "No IPv6 peer connection test was performed.",
+      "status": "UNKNOWN"
+    },
+    {
+      "boundary_id": "external_egress_dns",
+      "label": "External egress / DNS",
+      "next_step": "Design and separately authorize a safe supported egress/DNS verification boundary.",
+      "observation": "Not tested; no external request was made.",
+      "status": "UNKNOWN"
+    },
+    {
+      "boundary_id": "host_files",
+      "label": "Host filesystem and secrets",
+      "next_step": "Verify no protected host files or credentials are mounted or inherited by a real worker.",
+      "observation": "No real-provider mount or host secret boundary is established.",
+      "status": "UNKNOWN"
+    },
+    {
+      "boundary_id": "real_codex",
+      "label": "Real Codex adapter",
+      "next_step": "Verify the official adapter and native approvals on explicitly authorized isolated fixtures first.",
+      "observation": "No real model, provider session, or protected runtime was connected.",
+      "status": "UNKNOWN"
+    },
+    {
+      "boundary_id": "real_telegram",
+      "label": "Real Telegram transport",
+      "next_step": "Establish authenticated owner/recipient binding, protected credential storage and receipt observation.",
+      "observation": "No actual bot, recipient, webhook, polling, or delivery was observed.",
+      "status": "UNKNOWN"
+    },
+    {
+      "boundary_id": "supervisor_anchor",
+      "label": "Independent supervisor / recovery anchor",
+      "next_step": "Verify exact protected supervisor, independent durability and old-holder/egress fencing before real effects.",
+      "observation": "No deployed independent CAS or egress fence is evidenced.",
+      "status": "UNKNOWN"
+    },
+    {
+      "boundary_id": "source_auth",
+      "label": "Evidence provenance / freshness",
+      "next_step": "Collect authenticated independently selected observations with a bounded fresh runtime identity.",
+      "observation": "Selected report is not raw logs or signed host attestation, and is not current host state.",
+      "status": "UNKNOWN"
+    }
+  ],
+  "current_host_verified": false,
+  "decision": "HOLD",
+  "decision_note": "HOLD: selected historical or synthetic evidence is not activation, current host proof, authorization or deployed provider/Telegram transport.",
+  "evidence_pin_verified": true,
+  "live_ready": false,
+  "mode": "offline_operator_diagnostic",
+  "next_action": "Keep live execution and Telegram disabled. Independently verify the listed missing boundaries; do not weaken the existing exact-lo readiness policy.",
+  "observed_at_utc": "2026-12-31T13:31:12Z",
+  "prerequisites": {
+    "codex": [
+      {
+        "id": "codex-isolation",
+        "label": "Verify host sandbox and exact runtime",
+        "requirement": "Positive isolation evidence across all required boundaries; frozen exact-lo gate or independently reviewed replacement profile.",
+        "status": "MISSING"
+      },
+      {
+        "id": "codex-adapter",
+        "label": "Verify supported native provider adapter",
+        "requirement": "Exact installed compatible runtime, authenticated session identity, typed event correlation and protected command boundary.",
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "codex-approvals",
+        "label": "Preserve native approval decisions",
+        "requirement": "Explicit owner policy plus native provider gate; never synthesize an approval from a local receipt, log or model output.",
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "codex-secrets",
+        "label": "Protect credentials and host files",
+        "requirement": "Use a protected trusted credential boundary outside untrusted task output; no secrets in reports or inherited mounts.",
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "codex-recovery",
+        "label": "Prove stopping and recovery",
+        "requirement": "Independent supervisor, actual process identity, durable reservation/reconciliation and externally enforced fencing.",
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "codex-benchmark",
+        "label": "Run a separately authorized controlled rehearsal",
+        "requirement": "Explicitly selected non-sensitive fixture, verified budget, actual acceptance proof and supervised failure/stop checks; no paid model automatically.",
+        "status": "UNKNOWN"
+      }
+    ],
+    "telegram": [
+      {
+        "id": "telegram-owner",
+        "label": "Authenticate owner and opted-in chat",
+        "requirement": "Verified intended recipient and owner, explicit opt-in, authenticated callback scope; no raw chat identifiers in report.",
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "telegram-secrets",
+        "label": "Protect transport credentials",
+        "requirement": "Trusted secret storage/ingress outside task output and public reports; never ask for a bot token in this diagnostic.",
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "telegram-egress",
+        "label": "Enforce separate egress and effects barrier",
+        "requirement": "Independently fenced transport; no real send or callback while authority remains ambiguous.",
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "telegram-anchor",
+        "label": "Deploy independent durable recovery anchor",
+        "requirement": "Protected CAS and permanent scope reservations across failure domains, exclusive authority, old-holder fencing and anti-rollback storage.",
+        "status": "MISSING"
+      },
+      {
+        "id": "telegram-receipt",
+        "label": "Verify delivery versus reservation",
+        "requirement": "An exact independently observed delivery receipt for a separately authorized test send; reservation is not delivery.",
+        "status": "UNKNOWN"
+      },
+      {
+        "id": "telegram-end-to-end",
+        "label": "Verify authenticated control and recovery",
+        "requirement": "Opt-in end-to-end digest and callback/stop/rollback preview, with actual provider or Git actions requiring their own authority.",
+        "status": "UNKNOWN"
+      }
+    ]
+  },
+  "probe_executed_by_importer": false,
+  "provenance": "recognized_historical_redacted_report",
+  "provider_connected": false,
+  "schema": "dawn.operator.diagnostic-report.v1",
+  "scope": "same_vm_private_ipv4_listener",
+  "source_authenticated": false,
+  "source_pin_verified": true,
+  "telegram_connected": false,
+  "version": "0.5.2"
+}

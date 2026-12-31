@@ -1,0 +1,76 @@
+{
+  "authorized": false,
+  "cli_sha256": "b8c20a7af7f4608bd02dea61981fa42de10e49101ae19bfa9bff1ed6bc400ec0",
+  "cli_version": "0.172.0-alpha.2",
+  "client_request_count": 110,
+  "full_protocol_validated": false,
+  "live_ready": false,
+  "live_session_observed": false,
+  "mode": "official_generated_schema_offline_inspection",
+  "native_notification_timestamp_present_in_schema": true,
+  "preview_supported_notifications": [
+    "turn/completed",
+    "turn/started"
+  ],
+  "preview_supported_requests": [
+    "item/commandExecution/requestApproval",
+    "item/fileChange/requestApproval",
+    "item/permissions/requestApproval",
+    "item/tool/requestUserInput"
+  ],
+  "schema": "dawn.codex-schema-preflight.v1",
+  "schema_matches_recorded_binary": true,
+  "schema_required_params": {
+    "item/commandExecution/requestApproval": [
+      "itemId",
+      "startedAtMs",
+      "threadId",
+      "turnId"
+    ],
+    "item/fileChange/requestApproval": [
+      "itemId",
+      "startedAtMs",
+      "threadId",
+      "turnId"
+    ],
+    "item/permissions/requestApproval": [
+      "cwd",
+      "itemId",
+      "permissions",
+      "startedAtMs",
+      "threadId",
+      "turnId"
+    ],
+    "item/tool/requestUserInput": [
+      "isBlocking",
+      "itemId",
+      "questions",
+      "threadId",
+      "turnId"
+    ],
+    "turn/completed": [
+      "threadId",
+      "turn"
+    ],
+    "turn/started": [
+      "threadId",
+      "turn"
+    ]
+  },
+  "schema_selection_sha256": "ff9b7951340e6e5c79189be5ff2bf2df7bc56b601c4667d78b39b431a8fab0f9",
+  "selected_schema_bytes": 757107,
+  "selected_schema_files": 16,
+  "server_notification_count": 87,
+  "server_request_count": 10,
+  "shell_isolation_proven": false,
+  "source_authenticated": false,
+  "unmapped_notification_count": 85,
+  "unmapped_server_requests": [
+    "account/chatgptAuthTokens/refresh",
+    "applyPatchApproval",
+    "attestation/generate",
+    "execCommandApproval",
+    "item/tool/call",
+    "mcpServer/elicitation/request"
+  ]
+}

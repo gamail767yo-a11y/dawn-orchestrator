@@ -1,0 +1,4 @@
+63155fdf610721b49ad38c8874de4712c5aa999dd317cd5de4736467247bf9d3  qa/native-schema-diagnostic/GENERATED-SCHEMA.SHA256SUMS
+605490c6a569a1ba3f820414182a6162231fcb02ae88f432c7fa65d5a0e93066  qa/native-schema-diagnostic/compatibility-report.json
+953e1979e955c87a4a64781ba969f63182104f6f93765caefac9fb5a156054f1  qa/native-schema-diagnostic/current-cloud-isolation.json
+c041981e4c65422f3c215c4a8f8eb0750b1bdd058051d50117d059c6441dfb5d  qa/native-schema-diagnostic/ALL-TESTS.txt

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+demo-shift/
+new-demo-run/
+shift-status.json
+DAWN-dashboard.html
+.env

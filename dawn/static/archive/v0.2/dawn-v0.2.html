@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-oMWhFtpcjoGwdIVzwQRalR2Y9Nj7fEP4UkAW1AcyRmc='; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dawn · Night shift</title>
+<style>:root{--bg:#0d141f;--rail:#101a29;--panel:#182334;--panel2:#1d2a3c;--ink:#f4f1e9;--muted:#a4afbf;--line:#2a394c;--gold:#f1bc75;--green:#a0d6b4;--rose:#eda2a4;--blue:#a9caff;--radius:16px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}button{font:inherit;color:inherit}button:not(:disabled){cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.5}button[hidden],[hidden]{display:none!important}p,h1,h2,h3{margin:0}h2{font-size:1.24rem;font-weight:670;letter-spacing:-.035em}h3{font-size:1rem;font-weight:650;letter-spacing:-.02em}small{font-size:.76rem;color:var(--muted)}.muted{color:var(--muted)}.mono,.eyebrow,.modepill,.state{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.eyebrow{font-size:.65rem;font-weight:700;letter-spacing:.13em;color:var(--muted)}.accent{color:var(--gold)}
+.app{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}.rail{background:var(--rail);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;padding:28px 16px;display:flex;flex-direction:column;gap:35px;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;padding:0 12px;font-size:1.57rem;font-weight:780;letter-spacing:-.07em}.brand span{font-size:.64rem;letter-spacing:.15em;display:block;text-transform:uppercase;color:var(--muted);font-weight:650;margin-top:2px}.mark{width:45px;height:45px;background:#332b27;border:1px solid #544337;border-radius:14px;color:var(--gold);display:grid;place-items:center}.mark svg{width:32px}.navlabel{padding:0 13px 12px}.navitem{display:flex;gap:11px;align-items:center;border:1px solid transparent;background:transparent;padding:11px 12px;border-radius:9px;width:100%;margin:3px 0;text-align:left;color:var(--muted);font-weight:580}.navitem span{font-size:1.12rem;line-height:1}.navitem.active{color:var(--ink);background:var(--panel);border-color:var(--line)}.navitem.active span{color:var(--gold)}.navitem:hover{background:var(--panel)}
+.rail-status{margin-top:auto;padding:16px 12px;border:1px solid var(--line);background:#152131;border-radius:12px}.rail-status div{display:flex;align-items:center;gap:.5rem;margin:.55rem 0 .2rem;font-weight:640}.dot{display:inline-block;width:8px;height:8px;background:var(--gold);border:1px solid #ffd09a;border-radius:100%;box-shadow:0 0 14px #f1bc7540}.rail-footer{padding:0 12px;color:#8b9aaf;font-size:.73rem;line-height:1.6}
+.main{min-width:0;margin:0 auto;width:100%;max-width:1400px;padding:0 clamp(20px,4vw,54px)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);height:72px;font-size:.78rem}.separator{color:#64758b;margin:0 .35rem}.modepill{background:#332d26;border:1px solid #574635;color:var(--gold);border-radius:99px;padding:.4rem .8rem;font-size:.7rem;white-space:nowrap}.view{padding:26px 0}
+.page-intro{display:flex;position:relative;min-height:184px;justify-content:space-between;align-items:center;padding:10px 0 25px;overflow:hidden}.page-intro h1,.morning-hero h1{font-size:clamp(2.25rem,4.45vw,4.5rem);line-height:1.02;letter-spacing:-.07em;font-weight:650;margin:.55rem 0 .85rem}.lede{color:var(--muted);font-size:.95rem;max-width:40rem}.nightmark{position:relative;isolation:isolate;min-width:170px;height:150px;opacity:.9}.nightmark i{border:1px solid #3b4960;width:150px;height:150px;border-radius:50%;position:absolute;right:0;top:0}.nightmark i:nth-child(2){width:116px;height:116px;right:17px;top:17px}.nightmark i:nth-child(3){width:82px;height:82px;right:34px;top:34px;background:radial-gradient(circle at 50% 65%,#cf985e30,transparent 65%)}.nightmark b{font-size:46px;position:absolute;right:52px;top:43px;color:var(--gold);font-weight:300}
+.snapshot-strip{display:flex;gap:12px;align-items:center;background:#152031;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;margin-bottom:14px}.snapshot-strip>span:first-child{display:flex;align-items:center;gap:8px;white-space:nowrap}.snapshot-strip strong{font-weight:600;font-size:.79rem}.snapshot-strip #run-label{font-size:.72rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,monospace;flex:1}
+.button{padding:.58rem .85rem;border-radius:.55rem;border:1px solid var(--line);font-weight:640;font-size:.78rem;background:var(--panel2);white-space:nowrap}.button:hover:not(:disabled){border-color:var(--gold)}.button.outline{background:transparent}.button.solid{background:var(--gold);border-color:var(--gold);color:#211a13}.button.warn{color:var(--rose)}.button .label{display:block;font-size:.69rem;color:var(--muted);font-weight:400}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}.metric{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:16px 15px;min-width:0}.metric-value{font-size:clamp(1.3rem,2.65vw,2.2rem);line-height:1.17;letter-spacing:-.06em;font-weight:690;padding:.42rem 0;color:var(--ink);overflow-wrap:anywhere}.metric-sub{font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}.metric .green{color:var(--green)}.metric .gold{color:var(--gold)}
+.columns{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}.panel{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:20px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panel-head .eyebrow{margin-bottom:.35rem}.panel-head span{font-size:.69rem}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.chip{background:transparent;border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:.69rem;color:var(--muted);font-weight:650}.chip.selected{border-color:#796044;background:#302b28;color:var(--gold)}.chip:hover{border-color:var(--gold)}
+.queue{display:grid;gap:8px}.task-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;width:100%;background:#152031;border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}.task-row[aria-pressed=true]{border-color:#9f794d;background:#252b33}.task-row:hover{background:#202d3e}.task-icon{width:31px;height:31px;display:grid;place-items:center;background:#273548;border-radius:8px;color:var(--muted);font-size:1rem}.task-icon.blocked{background:#43382a;color:var(--gold)}.task-icon.verified,.task-icon.reported{background:#26382f;color:var(--green)}.task-icon.failed{background:#422d38;color:var(--rose)}
+.task-title{font-weight:620;overflow-wrap:anywhere;font-size:.87rem;line-height:1.3}.task-note{font-size:.72rem;color:var(--muted);overflow-wrap:anywhere;margin-top:.25rem;line-height:1.4}.state{font-size:.61rem;text-transform:uppercase;letter-spacing:.02em;font-weight:700;border-radius:99px;padding:4px 7px;background:#293647;color:#bbc8d9;white-space:nowrap}.state.blocked{background:#463b2b;color:#ffce85}.state.verified{background:#284335;color:#b7e9c8}.state.reported{background:#273d37;color:#b3d8cf}.state.failed{background:#4b2d3a;color:#f3b4bf}.state.running{background:#253c58;color:#a8cfff}.state.pending{background:#303e51;color:#d2dce9}
+.task-panel .detail-title{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.task-panel h2{overflow-wrap:anywhere}.notice{border-left:3px solid var(--gold);background:#292d35;margin:16px 0;border-radius:7px;padding:12px 11px}.notice strong{font-size:.81rem;display:block;overflow-wrap:anywhere}.notice p{font-size:.78rem;color:var(--muted);margin:.3rem 0 0;overflow-wrap:anywhere}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 17px}.kv{background:#142031;border:1px solid var(--line);padding:9px;border-radius:8px;min-width:0}.kv b{display:block;margin-top:.25rem;font-size:.78rem;overflow-wrap:anywhere;font-weight:600}.kv .eyebrow{font-size:.56rem;letter-spacing:.07em}.actiongroup{display:flex;flex-wrap:wrap;gap:7px;margin:.65rem 0 1rem}.actiongroup button{flex:1;min-width:90px;white-space:normal}.tiny{font-size:.7rem;color:var(--muted);margin:.3rem 0 .8rem}.section-rule{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.timeline{padding:0;margin:.5rem 0 0;list-style:none;display:grid;gap:8px}.timeline li{border-left:2px solid #425772;padding-left:10px;font-size:.78rem;line-height:1.35;overflow-wrap:anywhere}.timeline li time{display:block;color:var(--muted);font: .68rem/1.45 ui-monospace,monospace}
+.morning-hero{position:relative;isolation:isolate;overflow:hidden;background:#34352e;border:1px solid #675b41;padding:clamp(22px,4vw,46px);border-radius:18px;margin-bottom:14px;min-height:210px}.morning-hero .eyebrow{color:#f7d7a0}.morning-hero h1{color:#fff1ce}.morning-copy{max-width:74%}.morning-copy .lede{color:#dbcfb4}.sun{width:34%;height:100%;position:absolute;right:0;bottom:0;z-index:-1;opacity:.8}.morning-columns{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.panel-note{color:var(--muted);font-size:.78rem;margin:0 0 15px;line-height:1.5}.proof-card{border:1px solid var(--line);padding:13px;border-radius:10px;margin-bottom:11px;background:#152031}.proof-head{display:flex;justify-content:space-between;gap:6px;align-items:center;overflow-wrap:anywhere}.proof-card>p{font-size:.78rem;color:var(--muted);margin:.4rem 0}.proof-checks{list-style:none;margin:.5rem 0;padding:0;display:grid;gap:5px}.proof-checks li{display:flex;justify-content:space-between;border-top:1px solid var(--line);gap:5px;padding-top:7px;font-size:.75rem;overflow-wrap:anywhere}.proof-checks li small{display:block;font-size:.65rem}.proof-checks li b{font-weight:600}.proof-checks .check-result{font: .64rem ui-monospace,monospace;text-transform:uppercase;color:var(--muted);align-self:flex-start}.proof-checks .check-result.passed{color:var(--green)}.proof-checks .check-result.failed{color:var(--rose)}.proof-card .button{margin-top:.35rem}.brief-side p{font-size:.79rem;color:var(--muted);margin:.5rem 0 .8rem}.brief-side h2,.brief-side h3{margin:.32rem 0}.brief-divider{border-top:1px solid var(--line);margin:20px 0 16px}.connection{display:flex;justify-content:space-between;gap:7px;font-size:.76rem;margin:7px 0;padding:8px;background:#152031;border-radius:7px}.connection span:last-child{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:18px;padding:19px 0 28px;font-size:.69rem;color:var(--muted);line-height:1.7}footer span{opacity:.85}.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:.83rem}.noscript{text-align:center;margin:20px;color:var(--gold)}
+dialog{border:1px solid #475b70;border-radius:16px;background:var(--panel);color:var(--ink);width:min(92vw,480px);padding:24px;max-height:90vh;overflow:auto}dialog::backdrop{background:#080e17c9;backdrop-filter:blur(3px)}dialog h2{font-size:1.65rem;margin:.45rem 0}dialog p{font-size:.82rem;line-height:1.55;margin:.65rem 0}dialog pre{border-radius:9px;background:#101c2d;border:1px solid var(--line);padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:.75rem/1.6 ui-monospace,monospace;color:var(--blue)}dialog .button{margin-top:.6rem}
+@media(max-width:1080px){.app{grid-template-columns:190px minmax(0,1fr)}.rail{padding:22px 12px}.main{padding:0 24px}.panel{padding:16px}.columns{grid-template-columns:1fr}.task-panel{scroll-margin-top:22px}.metrics .metric{padding:12px}}
+@media(max-width:690px){.app{display:block}.rail{position:relative;height:auto;display:flex;flex-direction:row;align-items:center;padding:12px;gap:10px;border-bottom:1px solid var(--line);border-right:0}.rail .brand{padding:0;font-size:1.25rem}.brand span{display:none}.mark{width:31px;height:31px;border-radius:9px}.mark svg{width:23px}.rail nav{display:flex;gap:5px;margin-left:auto}.navitem{font-size:.73rem;padding:7px 8px;white-space:nowrap;gap:4px;width:auto}.navitem span{font-size:.85rem}.navlabel,.rail-status,.rail-footer{display:none}.main{padding:0 14px}.top{height:56px;font-size:.69rem}.top .eyebrow{display:none}.top .separator{display:none}.modepill{font-size:.63rem;padding:.35rem .55rem}.view{padding:17px 0}.page-intro{padding:6px 0 18px;min-height:0}.page-intro h1,.morning-hero h1{font-size:2.65rem}.nightmark{display:none}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric-value{font-size:1.55rem}.snapshot-strip{flex-wrap:wrap;gap:7px}.snapshot-strip #run-label{order:3;flex-basis:100%;padding-left:15px}.snapshot-strip .button{margin-left:auto}.panel{padding:14px}.panel-head{margin-bottom:11px}.task-row{padding:9px;gap:8px;grid-template-columns:28px minmax(0,1fr) auto}.task-title{font-size:.81rem}.task-icon{width:27px;height:27px}.state{font-size:.56rem;padding:4px 5px}.morning-copy{max-width:100%}.sun{opacity:.35;width:38%}.morning-hero{min-height:180px}.morning-copy .lede{max-width:88%}.detail-grid{gap:7px}.rail .navitem.active{background:#273548}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M4 23h28M8 26h20M13 29h10" stroke="currentColor" fill="none" stroke-linecap="round"/><path d="M8 21a10 10 0 0 1 20 0" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></div><div>Dawn<span>night shift</span></div></div>
+    <nav aria-label="Workspace views"><p class="eyebrow navlabel">WORKSPACE</p>
+      <button type="button" class="navitem active" data-view="evening" aria-current="page"><span aria-hidden="true">▤</span> Shift queue</button>
+      <button type="button" class="navitem" data-view="morning"><span aria-hidden="true">◒</span> Morning brief</button>
+    </nav>
+    <section class="rail-status"><span class="eyebrow">DEVICE</span><div><span class="dot"></span> Local snapshot</div><small>Offline · read-only</small></section>
+    <div class="rail-footer">No live provider<br>No external messages</div>
+  </aside>
+  <main class="main">
+    <header class="top"><div><span class="eyebrow">DAWN WORKSPACE</span><span class="separator"> / </span><span id="breadcrumb">Shift queue</span></div><span class="modepill" id="mode">Offline snapshot</span></header>
+    <div id="evening" class="view">
+      <section class="page-intro"><div><p class="eyebrow accent">NIGHT OPERATIONS</p><h1>Let the work run.<br>Keep control.</h1><p class="lede">The shift, the blockers and the next decision in one place.</p></div><div class="nightmark" aria-hidden="true"><i></i><i></i><i></i><b>✳</b></div></section>
+      <div class="snapshot-strip"><span><span class="dot"></span> <strong id="snapshot-status">Snapshot only</strong></span><span id="run-label">Run unavailable</span><button type="button" class="button outline" data-action="stop">Preview stop</button></div>
+      <section class="metrics" id="metrics" aria-label="Shift metrics"></section>
+      <div class="columns">
+        <section class="panel queue-panel"><header class="panel-head"><div><p class="eyebrow">TASKS</p><h2>Shift queue</h2></div><span id="queue-count" class="muted mono" aria-live="polite"></span></header>
+          <div class="filters" role="group" aria-label="Filter tasks" id="filters">
+            <button type="button" class="chip selected" data-filter="all" aria-pressed="true">All</button><button type="button" class="chip" data-filter="review" aria-pressed="false">Needs review</button><button type="button" class="chip" data-filter="ready" aria-pressed="false">Reported / verified</button>
+          </div>
+          <div id="queue" class="queue"></div>
+        </section>
+        <section class="panel task-panel" id="task-panel" aria-label="Selected task details"></section>
+      </div>
+    </div>
+    <div id="morning" class="view" hidden>
+      <section class="morning-hero"><div class="morning-copy"><p class="eyebrow">COFFEE BRIEF</p><h1>Good morning.<br>Here's the shift.</h1><p class="lede">Inspect proof, resolve blockers, then decide. No claims without evidence.</p></div><svg class="sun" aria-hidden="true" viewBox="0 0 280 190" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#a79468" opacity=".65"><circle cx="191" cy="159" r="117"/><circle cx="191" cy="159" r="91"/><circle cx="191" cy="159" r="68"/></g><path d="M140 159a51 51 0 1 1 102 0" fill="#f4b869"/><path d="M0 163h280m-212 9h194m-157 9h125" stroke="#d5c59b" fill="none"/></svg></section>
+      <section class="metrics" id="morning-metrics" aria-label="Morning metrics"></section>
+      <div class="columns morning-columns">
+        <section class="panel" id="morning-tasks"><header class="panel-head"><div><p class="eyebrow">ACCEPTANCE</p><h2>Proof ledger</h2></div><span class="eyebrow">BLOCKERS FIRST</span></header><p class="panel-note" id="evidence-note"></p><div id="proof-list"></div></section>
+        <aside class="panel brief-side"><p class="eyebrow">REVIEW</p><h2>Decision desk</h2><p>Review the exact task, revision and evidence. A local preview never merges or discards code.</p><div id="morning-actions"></div><div class="brief-divider"></div><p class="eyebrow">DELIVERY</p><h3>Quiet hours</h3><p>Routine alerts are designed to queue during sleep. No Telegram connection or live delivery configured.</p><div class="connection"><span>Telegram</span><span>Not connected</span></div><div class="connection"><span>Voice</span><span>Not connected</span></div></aside>
+      </div>
+    </div>
+    <footer>DAWN · Local preview &nbsp; <span>Worktree or report metadata only. No live authentication or execution.</span></footer>
+  </main>
+</div>
+<dialog id="preview"><div><p class="eyebrow accent">OFFLINE INTENT PREVIEW</p><h2 id="dialog-title">Review action</h2><p id="dialog-explanation"></p><pre id="dialog-target"></pre><p class="muted">Nothing has changed. A future live adapter would need to authenticate the owner, verify fresh state and request exact approval.</p><button type="button" id="close-preview" class="button solid">Close preview</button></div></dialog>
+<noscript><p class="noscript">Enable JavaScript to inspect this local report. The application does not send data or run commands.</p></noscript>
+<script id="app-data" type="application/json">{"schema":"dawn-offline-app-v1","run":"demo-d1652ee02329","simulated":true,"status_snapshot":false,"verification_mode":"legacy_manifest","elapsed":0.80726,"started":"2026-12-31T09:57:26.688136+00:00","ended":"2026-12-31T09:57:27.495396+00:00","cost":null,"budget_limit":null,"fixture_cap":null,"fixture_used":null,"fixture_reserved":null,"recovery_required":false,"review_count":null,"changed":null,"known_changed":2,"total":5,"verified":0,"reported":2,"blocked":2,"failed":0,"running":0,"tasks":[{"id":"billing","title":"Payment integration needs review","status":"blocked","note":"Awaiting approval","hint":"Review the exact request and risk before authorizing.","worktree":"dawn/ad05ffced9274452b284fc6d71517b3f","commit":"11c0945868129d97121d36b13a1c106e5837b4e2","checks":[],"events":[{"at":"2026-12-31T09:57:26.712Z","kind":"created","detail":"pending"},{"at":"2026-12-31T09:57:26.712Z","kind":"claimed","detail":"running"},{"at":"2026-12-31T09:57:26.772Z","kind":"policy","detail":"denied"},{"at":"2026-12-31T09:57:26.772Z","kind":"state","detail":"blocked"},{"at":"2026-12-31T09:57:26.772Z","kind":"reason","detail":"awaiting_approval"}],"dependencies":[],"changed":null,"problems":["missing or ambiguous manifest"],"video_reported":0,"decision_preview":true,"merge_preview":false},{"id":"copy","title":"Improve welcome copy","status":"reported","note":"Matched fixture records","hint":"Read the evidence; no live merge authorization.","worktree":"dawn/57d50d8ac53a419c8fc65038e9c07213","commit":"af0f6a199b4d4cf9ec40d25b30548a65710f63bc","checks":[{"name":"fixture.content","outcome":"passed","provenance":"Fixture record","exit":0}],"events":[{"at":"2026-12-31T09:57:26.712Z","kind":"created","detail":"pending"},{"at":"2026-12-31T09:57:26.772Z","kind":"claimed","detail":"running"},{"at":"2026-12-31T09:57:26.825Z","kind":"policy","detail":"allowed"},{"at":"2026-12-31T09:57:26.879Z","kind":"check","detail":"tests_passed"},{"at":"2026-12-31T09:57:26.880Z","kind":"state","detail":"succeeded"}],"dependencies":[],"changed":1,"problems":[],"video_reported":0,"decision_preview":true,"merge_preview":false},{"id":"loop","title":"Repeated unchanged tool output","status":"blocked","note":"Repeated no-progress actions","hint":"Inspect the checkpoint before retrying.","worktree":"dawn/67e2e6d89e8440feaa99347d2f1183d0","commit":"11c0945868129d97121d36b13a1c106e5837b4e2","checks":[],"events":[{"at":"2026-12-31T09:57:26.712Z","kind":"created","detail":"pending"},{"at":"2026-12-31T09:57:26.921Z","kind":"claimed","detail":"running"},{"at":"2026-12-31T09:57:26.978Z","kind":"loop","detail":"loop_detected"},{"at":"2026-12-31T09:57:26.979Z","kind":"state","detail":"blocked"},{"at":"2026-12-31T09:57:26.979Z","kind":"reason","detail":"loop_detected"}],"dependencies":[],"changed":null,"problems":["missing or ambiguous manifest"],"video_reported":0,"decision_preview":true,"merge_preview":false},{"id":"test","title":"Add fixture test note","status":"reported","note":"Matched fixture records","hint":"Read the evidence; no live merge authorization.","worktree":"dawn/bac51c209d0f4eeda484f2dfaadefa6a","commit":"4b9c24b77ef9474db02b642154abbe153732d3fb","checks":[{"name":"fixture.content","outcome":"passed","provenance":"Fixture record","exit":0}],"events":[{"at":"2026-12-31T09:57:26.712Z","kind":"created","detail":"pending"},{"at":"2026-12-31T09:57:26.979Z","kind":"claimed","detail":"running"},{"at":"2026-12-31T09:57:27.047Z","kind":"policy","detail":"allowed"},{"at":"2026-12-31T09:57:27.139Z","kind":"check","detail":"tests_passed"},{"at":"2026-12-31T09:57:27.140Z","kind":"state","detail":"succeeded"}],"dependencies":[],"changed":1,"problems":[],"video_reported":0,"decision_preview":true,"merge_preview":false},{"id":"deploy","title":"Deploy blocked dependency","status":"unverified","note":"Acceptance not confirmed","hint":"Review the missing evidence; do not merge.","worktree":"not-started","commit":null,"checks":[],"events":[{"at":"2026-12-31T09:57:26.712Z","kind":"created","detail":"pending"}],"dependencies":[],"changed":null,"problems":["no observed worktree HEAD"],"video_reported":0,"decision_preview":false,"merge_preview":false}]}</script>
+<script>"use strict";
+(() => {
+  const model = JSON.parse(document.getElementById("app-data").textContent);
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => {
+    const x = document.createElement(tag);
+    if (cls) x.className = cls;
+    if (text !== undefined && text !== null) x.textContent = String(text);
+    return x;
+  };
+  const states = {verified:"Verified",reported:"Reported",blocked:"Blocked",failed:"Failed",pending:"Pending",running:"Running",unverified:"Unverified",unknown:"Unknown"};
+  const symbols = {verified:"✓",reported:"≈",blocked:"!",failed:"×",pending:"·",running:"↻",unverified:"?",unknown:"?"};
+  const reviewStates = new Set(["blocked","failed","unverified","unknown"]);
+  const completeStates = new Set(["verified","reported"]);
+  const rank = {blocked:0,failed:1,unverified:2,unknown:3,pending:4,running:5,reported:6,verified:7};
+  const tasks = model.tasks;
+  let selected = [...tasks].sort((a,b)=>rank[a.status]-rank[b.status])[0] || null;
+  let filter = "all";
+  const val = x => x === null || x === undefined ? "Unknown" : String(x);
+  const price = x => x === null ? "Unknown" : x > 0 && x < .0001 ? "< $0.0001" : "$" + Number(x).toFixed(4).replace(/\.?0+$/,"");
+  const elapsed = x => x === null ? "Unknown" : (x<60 ? Math.round(x)+"s" : Math.floor(x/3600)+"h "+Math.floor((x%3600)/60)+"m");
+  const pair = (a,b) => a===null||b===null?"Unknown":a+" / "+b;
+  const pill = state => el("span","state "+state,states[state] || "Unknown");
+  function metric(title,value,note,accent="") {
+    const box=el("article","metric");
+    box.append(el("div","eyebrow",title),el("div","metric-value "+accent,value),el("div","metric-sub",note));
+    return box;
+  }
+  $("mode").textContent=model.simulated?"SYNTHETIC FIXTURE":"OFFLINE SNAPSHOT";
+  $("run-label").textContent=model.run;
+  if(model.recovery_required)$("snapshot-status").textContent="Recovery review required";
+  const fixture = model.fixture_cap!==null;
+  const budgetValue=fixture?pair(model.fixture_used,model.fixture_cap):price(model.cost);
+  const budgetNote=fixture?("Fixture units · "+val(model.fixture_reserved)+" reserved · not USD"):model.budget_limit===null?"Measured USD or unknown":"USD · budget "+price(model.budget_limit);
+  $("metrics").append(
+    metric("Scheduled tasks",val(model.total),"Queue snapshot"),
+    metric("Needs review",model.blocked===null||model.failed===null?"Unknown":String(model.blocked+model.failed),"Blocked or failed","gold"),
+    metric("Verified",pair(model.verified,model.total),model.simulated?"No live acceptance":"Independent report receipts","green"),
+    metric("Budget / usage",budgetValue,budgetNote)
+  );
+  $("morning-metrics").append(
+    metric("Verified",pair(model.verified,model.total),model.simulated?"Fixture only · zero live proof":"Independently recorded","green"),
+    metric("Reported",val(model.reported),"Not independent acceptance"),
+    metric("Files changed",model.changed===null?(model.known_changed===null?"Unknown":"≥ "+model.known_changed):String(model.changed),"Unique reported paths"),
+    metric("Elapsed / USD",elapsed(model.elapsed),price(model.cost)+" · reported spend")
+  );
+  function show(view) {
+    for(const key of ["evening","morning"]) $(key).hidden=key!==view;
+    for(const btn of document.querySelectorAll("[data-view]")){
+      btn.classList.toggle("active",btn.dataset.view===view);
+      if(btn.dataset.view===view)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");
+    }
+    $("breadcrumb").textContent=view==="morning"?"Morning brief":"Shift queue";
+  }
+  for(const b of document.querySelectorAll("[data-view]")) b.addEventListener("click",()=>show(b.dataset.view));
+  function setFilter(value){
+    filter=value;
+    for(const b of document.querySelectorAll("[data-filter]")){
+      b.classList.toggle("selected",b.dataset.filter===filter);
+      b.setAttribute("aria-pressed",String(b.dataset.filter===filter));
+    }
+    drawQueue();
+  }
+  for(const b of document.querySelectorAll("[data-filter]")) b.addEventListener("click",()=>setFilter(b.dataset.filter));
+  function choose(task, goToQueue=false){
+    selected=task;
+    if(goToQueue){show("evening");setFilter("all");}
+    else drawQueue();
+    drawTask();
+    drawMorningActions();
+    if(goToQueue || window.matchMedia("(max-width:1080px)").matches) {
+      $("task-panel").scrollIntoView({block:"start",behavior:"auto"});
+    }
+  }
+  function drawQueue(){
+    const rows=tasks.filter(t=>filter==="all" || filter==="review"&&reviewStates.has(t.status) || filter==="ready"&&completeStates.has(t.status));
+    $("queue").replaceChildren();
+    $("queue-count").textContent=rows.length+" shown";
+    for(const t of rows){
+      const button=el("button","task-row");
+      button.type="button";
+      button.setAttribute("aria-pressed",String(selected===t));
+      const copy=el("div","");
+      copy.append(el("div","task-title",t.title),el("div","task-note",t.note));
+      button.append(el("div","task-icon "+t.status,symbols[t.status]),copy,pill(t.status));
+      button.addEventListener("click",()=>choose(t));
+      $("queue").append(button);
+    }
+    if(!rows.length)$("queue").append(el("p","empty","No tasks in this view."));
+  }
+  function kv(key,value){
+    const x=el("div","kv");x.append(el("div","eyebrow",key),el("b","",val(value)));return x;
+  }
+  const preview=$("preview");
+  function intent(action, task=null){
+    // A dialog is only a text preview. No provider, file, auth or mutation.
+    $("dialog-title").textContent=action==="stop"?"Stop shift preview":action==="merge"?"Merge review preview":action==="revise"?"Improve task preview":"Rollback review preview";
+    $("dialog-explanation").textContent=model.simulated?"Synthetic fixture; real operation disabled.":"Offline snapshot; operation disabled.";
+    const target={action,run_id:model.run,executed:false,authorized:false,sent:false};
+    if(task){target.task_id=task.id;target.worktree_id=task.worktree;target.commit=task.commit;}
+    $("dialog-target").textContent=JSON.stringify(target,null,2);
+    if(typeof preview.showModal==="function")preview.showModal();else preview.setAttribute("open","");
+  }
+  $("close-preview").onclick=()=>{if(typeof preview.close==="function")preview.close();else preview.removeAttribute("open");};
+  for(const b of document.querySelectorAll("[data-action=stop]"))b.addEventListener("click",()=>intent("stop"));
+  function actions(task){
+    const box=el("div","actiongroup");
+    for(const [name,label,allowed] of [["merge","Merge preview",task.merge_preview],["revise","Improve preview",task.decision_preview],["discard","Rollback preview",task.decision_preview]]){
+      const b=el("button","button"+(name==="discard"?" warn":""),label);
+      b.type="button";b.disabled=!allowed;
+      if(!allowed)b.title=name==="merge"?"Independent non-fixture record required.":"Exact checkout and revision unavailable.";
+      if(allowed)b.addEventListener("click",()=>intent(name,task));
+      box.append(b);
+    }
+    return box;
+  }
+  function drawTask(){
+    const panel=$("task-panel");panel.replaceChildren();
+    if(!selected){panel.append(el("p","empty","Select a task when a snapshot is available."));return;}
+    const t=selected,head=el("div","detail-title"),titles=el("div","");
+    titles.append(el("p","eyebrow","TASK DETAIL"),el("h2","",t.title));
+    head.append(titles,pill(t.status));panel.append(head);
+    const note=el("div","notice");note.append(el("strong","",t.note),el("p","",t.hint));panel.append(note);
+    const grid=el("div","detail-grid");
+    grid.append(kv("TASK ID",t.id),kv("REVISION",t.commit?t.commit.slice(0,12):null),kv("WORKTREE",t.worktree),kv("CHANGED FILES",t.changed),kv("DEPENDENCIES",t.dependencies.length?t.dependencies.join(", "):"None listed"));panel.append(grid);
+    panel.append(el("h3","","Decision preview"),actions(t),el("p","tiny","Offline intents only. No actual merge, rollback, stop or permission response."));
+    const section=el("section","section-rule");section.append(el("h3","","Recorded timeline"));
+    const list=el("ol","timeline");
+    for(const e of t.events){
+      const li=el("li","");li.append(el("time","",e.at),el("span","",e.kind+" · "+e.detail));list.append(li);
+    }
+    if(t.events.length)section.append(list);else section.append(el("p","tiny","No timeline attached."));
+    panel.append(section);
+  }
+  $("evidence-note").textContent=model.simulated?"Synthetic shift. Matching records are not proof of unattended agent work.":model.verification_mode==="independent_records"?"Independent-record mode. This UI displays the report; it does not re-run the checks.":"Legacy or missing independent evidence. Do not treat manifest matches as proof.";
+  const sorted=[...tasks].sort((a,b)=>rank[a.status]-rank[b.status]);
+  for(const t of sorted){
+    const card=el("article","proof-card"),head=el("div","proof-head");
+    head.append(el("h3","",t.title),pill(t.status));card.append(head,el("p","",t.note));
+    if(t.checks.length){
+      const list=el("ul","proof-checks");
+      for(const check of t.checks){
+        const li=el("li",""),copy=el("div","");
+        copy.append(el("b","",check.name),el("small","",check.provenance));
+        li.append(copy,el("span","check-result "+(model.simulated?"":check.outcome),(model.simulated?"fixture · ":"")+check.outcome));
+        list.append(li);
+      }
+      card.append(list);
+    }else card.append(el("p","tiny","No acceptance checks attached."));
+    if(t.problems.length)card.append(el("p","tiny",t.problems.join(" · ")));
+    card.append(el("p","tiny",t.video_reported?(t.video_reported+" reported recording reference(s); playback not validated here."):"No demo video attached."));
+    const b=el("button","button","Inspect task");b.type="button";b.addEventListener("click",()=>choose(t,true));card.append(b);
+    $("proof-list").append(card);
+  }
+  if(!tasks.length)$("proof-list").append(el("p","empty","No task evidence available."));
+  function drawMorningActions(){
+    $("morning-actions").replaceChildren();
+    if(!selected){$("morning-actions").append(el("p","tiny","No selected task."));return;}
+    $("morning-actions").append(el("h3","",selected.title),actions(selected));
+  }
+  drawQueue();drawTask();drawMorningActions();
+})();
+</script>
+</body>
+</html>

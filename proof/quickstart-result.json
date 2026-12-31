@@ -1,0 +1,44 @@
+{
+  "mode": "offline_fixture",
+  "live_ready": false,
+  "requested": 3,
+  "counts": {
+    "pending": 1,
+    "running": 0,
+    "blocked": 1,
+    "succeeded": 1,
+    "failed": 0
+  },
+  "provider_calls": 0,
+  "fixture_budget": {
+    "cap_units": 20,
+    "known_used_units": 8,
+    "reserved_units": 0,
+    "pending_reservations": 0,
+    "unreconciled": 0
+  },
+  "real_provider_cost": "not incurred by offline fixture",
+  "success_semantics": "historical built-in fixture check; not current live acceptance",
+  "tasks": [
+    {
+      "id": "needs-review",
+      "title": "Native permission request",
+      "status": "blocked",
+      "deps": []
+    },
+    {
+      "id": "verify-note",
+      "title": "Verify pinned fixture file",
+      "status": "succeeded",
+      "deps": []
+    },
+    {
+      "id": "dependent",
+      "title": "Wait for earlier decision",
+      "status": "pending",
+      "deps": [
+        "needs-review"
+      ]
+    }
+  ]
+}

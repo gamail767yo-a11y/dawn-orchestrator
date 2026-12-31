@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:06,000
+Dawn Orchestrator parks native approval questions, so independent work can move.
+
+2
+00:00:06,000 --> 00:00:14,000
+Start a disposable shift, then run the first and second fixture events.
+
+3
+00:00:14,000 --> 00:00:22,000
+The actual result is one blocked, one succeeded, one pending, and zero provider calls.
+
+4
+00:00:22,000 --> 00:00:30,000
+Export shift status and open the generated local morning dashboard in your browser.
+
+5
+00:00:30,000 --> 00:00:38,000
+Codex schema inspection is offline only. Real execution, approvals, and Telegram remain on hold.

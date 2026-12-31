@@ -1,0 +1,1 @@
+{"decision":"HOLD","files":{"operator-report.json":{"sha256":"4ee5694aa19f93b641bc2d7ba9a16655fffee5262cfdfb889a808e4d9982fa23","size_bytes":9791},"readiness.html":{"sha256":"0d01c602dbbb2a3d7e3290522bc076ff65cd81c9f38bdf48643e08a9032522ed","size_bytes":18412}},"mode":"offline_operator_diagnostic","schema":"dawn.operator.export-manifest.v1"}

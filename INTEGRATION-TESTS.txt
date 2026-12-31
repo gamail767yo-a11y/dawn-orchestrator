@@ -1,0 +1,8 @@
+DAWN v0.5.1 offline integration test result (31 Dec 2026)
+Command: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q
+Ran 320 tests in 68.986s
+OK (exit code 0)
+Source manifest SHA256: 14baad7f20953570e8e96b113cf33aad148529a5f55a0bbc36b1893167f5d023
+All 75 validated v0.5 source files preserved byte-for-byte. Three exact reviewed recovery source/test/document files plus new integration provenance, 79 source files.
+Targeted integrated test_telegram*.py: 44/44 PASS, including 20 new recovery tests. Independent review passed fixture scope (44 plus five custom reproductions); two deliberate trust-boundary violations demonstrate the real production dependency on independent durable CAS, exclusive storage and enforced old-holder/egress fencing.
+This phase is complete only as an offline fixture contract. A mock independent anchor is not a deployed service or evidence of durable cross-domain protection. No real HTTP, anchor service, credentials, bot, live provider, external messages, or user repository effects. External activation remains HOLD, runtime NOT READY. Uncertain remote delivery is not a retry permission and no exactly-once guarantee is claimed.

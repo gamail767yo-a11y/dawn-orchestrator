@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAWN · Verification fixture</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<main>
+<header><div class="mark"><span aria-hidden="true">☀</span> DAWN / LAB</div><div class="flag">LOCAL DEMO · SYNTHETIC RECORDS</div></header>
+<section class="hero">
+  <div class="eyebrow">Morning review / 01</div>
+  <h1>A clear start.</h1>
+  <p>One small review flow, used to test real browser behavior. These are example tasks, not live agent results.</p>
+  <div class="metrics"><div><strong id="total">3</strong><span>Total tasks</span></div><div><strong id="reviewed">1</strong><span>Reviewed</span></div></div>
+</section>
+<section class="board" aria-labelledby="board-title">
+  <div class="section-head"><h2 id="board-title">Review queue</h2><span id="filter-hint">All tasks visible</span></div>
+  <form id="add-form">
+    <label for="task-name">Task name</label>
+    <div class="form-row"><input id="task-name" maxlength="80" required placeholder="Add a review item" autocomplete="off"><button type="submit" class="primary">Add task</button></div>
+  </form>
+  <div id="filters" role="group" aria-label="Filter tasks">
+    <button type="button" id="all" aria-pressed="true">All tasks</button>
+    <button type="button" id="filtered" aria-pressed="false">Reviewed only</button>
+  </div>
+  <p id="notice" role="status" aria-live="polite"></p>
+  <ul id="tasks" aria-label="Review tasks"></ul>
+</section>
+<footer>Verification fixture · no actual merges, no external services.</footer>
+</main>
+</body>
+</html>

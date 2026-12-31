@@ -1,0 +1,3 @@
+# Third-party notices
+
+The frozen files under `qa/native-schema-diagnostic/generated-schema/` were generated without modification by the installed Codex CLI 0.172.0-alpha.2, and are not DAWN-authored code. Codex is copyright OpenAI and is licensed under Apache-2.0: https://github.com/openai/codex/blob/main/LICENSE . The corresponding Apache-2.0 license text is included at `licenses/Apache-2.0.txt`. See the version and inventory in `docs/codex-native-preflight-v06.md`. The MIT license applies only to original DAWN-authored material, not those upstream schemas. No Codex binary, credential or upstream implementation code is distributed.

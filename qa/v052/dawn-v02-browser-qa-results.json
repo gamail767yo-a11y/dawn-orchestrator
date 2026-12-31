@@ -1,0 +1,137 @@
+{
+  "browser": "Chrome/159.0.8154.113",
+  "cases": [
+    {
+      "documentWidth": 1440,
+      "enabledControls": 5,
+      "expected_text_checks": 8,
+      "file": "dawn-actual.html",
+      "project": "dawn",
+      "staticOrFixture": true,
+      "width": 1440
+    },
+    {
+      "documentWidth": 390,
+      "enabledControls": 5,
+      "expected_text_checks": 8,
+      "file": "dawn-actual.html",
+      "project": "dawn",
+      "staticOrFixture": true,
+      "width": 390
+    },
+    {
+      "documentWidth": 320,
+      "enabledControls": 5,
+      "expected_text_checks": 8,
+      "file": "dawn-actual.html",
+      "project": "dawn",
+      "staticOrFixture": true,
+      "width": 320
+    },
+    {
+      "documentWidth": 1440,
+      "enabledControls": 5,
+      "expected_text_checks": 6,
+      "file": "dawn-synthetic.html",
+      "project": "dawn",
+      "staticOrFixture": true,
+      "width": 1440
+    },
+    {
+      "documentWidth": 390,
+      "enabledControls": 5,
+      "expected_text_checks": 6,
+      "file": "dawn-synthetic.html",
+      "project": "dawn",
+      "staticOrFixture": true,
+      "width": 390
+    },
+    {
+      "documentWidth": 320,
+      "enabledControls": 5,
+      "expected_text_checks": 6,
+      "file": "dawn-synthetic.html",
+      "project": "dawn",
+      "staticOrFixture": true,
+      "width": 320
+    }
+  ],
+  "errors": [],
+  "external_page_requests": [],
+  "inputs": {
+    "dawn-actual.html": "6be8e23483084e0f33fe2b821a1cf0f419e05ad8428ac3cf4b87ab5eb988cf27",
+    "dawn-synthetic.html": "0d01c602dbbb2a3d7e3290522bc076ff65cd81c9f38bdf48643e08a9032522ed"
+  },
+  "layout": [
+    {
+      "count": 5,
+      "height": 1000,
+      "label": "dawn-actual-1440",
+      "minControlHeight": 44,
+      "minControlWidth": 96.1875,
+      "scroll": 1440,
+      "width": 1440
+    },
+    {
+      "count": 5,
+      "height": 844,
+      "label": "dawn-actual-390",
+      "minControlHeight": 44,
+      "minControlWidth": 92.1875,
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "count": 5,
+      "height": 760,
+      "label": "dawn-actual-320",
+      "minControlHeight": 44,
+      "minControlWidth": 92.1875,
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "count": 5,
+      "height": 1000,
+      "label": "dawn-synthetic-1440",
+      "minControlHeight": 44,
+      "minControlWidth": 96.1875,
+      "scroll": 1440,
+      "width": 1440
+    },
+    {
+      "count": 5,
+      "height": 844,
+      "label": "dawn-synthetic-390",
+      "minControlHeight": 44,
+      "minControlWidth": 92.1875,
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "count": 5,
+      "height": 760,
+      "label": "dawn-synthetic-320",
+      "minControlHeight": 44,
+      "minControlWidth": 92.1875,
+      "scroll": 320,
+      "width": 320
+    }
+  ],
+  "pass": true,
+  "project": "dawn",
+  "scope": "Corrected QA harness only; same independently reviewed product HTML bytes. Isolated offline local synthetic/historical report; no active user profile or live authority.",
+  "screenshots": [
+    {
+      "bytes": 426280,
+      "name": "dawn-actual-1440-overview",
+      "sha256": "7fefa72b7ea89a2837cea77a5772ab49874a45820ded5701c20eaf1627d1a370"
+    },
+    {
+      "bytes": 158063,
+      "name": "dawn-actual-390-overview",
+      "sha256": "5d31531cb800c9cea44d25b025596d8ebbf2178a3e711698c8b99940a616e139"
+    }
+  ],
+  "touchFindings": []
+}
