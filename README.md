@@ -16,6 +16,8 @@ DAWN is a local-first, fail-closed control plane for coordinating coding-agent w
 
 **Plan before you pay or run.** Bring your own dependency list and estimated work units. See which tasks could fit an independent branch when a review is pending, which depend on it, and which no longer fit your estimated budget. No model, account, repository inspection, or provider call is needed.
 
+[Watch the 57-second DAWN Short](https://youtube.com/shorts/pY3DSfun0IY) for an illustration of the offline planning idea, not a recording of live agent execution. Try the actual forecast below with Python 3.12+ and Git.
+
 ```sh
 git clone https://github.com/gamail767yo-a11y/dawn-orchestrator.git
 cd dawn-orchestrator
