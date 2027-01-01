@@ -13,4 +13,38 @@ The forecast uses a stable topological ordering (earliest eligible task in the i
 
 HTML escapes titles and uses no scripts or external resources; JSON contains the same selected metadata. Reports are private local files unless you choose to share them. SHA-256 identifies exact plan bytes, not source authenticity. Exit 0 means the forecast was produced; exit 2 means invalid/unreadable input. DAWN's actual agent execution and Telegram integrations remain unavailable; the separate synthetic shift runner is unchanged.
 
+## When clearing a review can displace other work
+
+The same planning file can reveal a tradeoff: an unresolved review need not
+prevent independent work, and assuming the review cleared does not create
+more budget. From the checkout on Linux or macOS with Python 3.12+, compare the committed synthetic example in both scenarios:
+
+```sh
+python3 -B -m dawn.plan_preview inspect examples/planning/plan.json
+python3 -B -m dawn.plan_preview inspect examples/planning/plan.json --scenario hypothetical-review-cleared
+```
+
+| Hypothetical scenario (7 estimated units) | Projected task IDs | Review pending | Waiting on dependency | Budget hold | Estimated units |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Review pending | docs, tests | 1 | 1 | 1 | 6/7 |
+| Review cleared | approval, docs, integration | 0 | 0 | 2 | 7/7 |
+
+The separate test plan fits while integration waits. In the cleared scenario,
+integration comes first in the stable ordering and the separate test plan is
+held by the same cap. The forecast doesn't optimize priorities or promise
+time, quota or throughput; that is why inspecting both scenarios is useful
+before deciding what to defer.
+
+Both reports have **0 provider calls, 0 actual approvals and 0 executed tasks**.
+No worker has started, no background resumption has been scheduled, and
+the alternative scenario is not a permission grant.
+
+For context, the recent public
+[Claude Code long-running project request #120965](https://github.com/anthropics/claude-code/issues/120965)
+asks for tasks that wait on events and explicit explanations of their status.
+The request is broader than this tool: the local plan preview exposes a
+hypothetical review/dependency/budget decision only, without managing
+real agent sessions or external events. It is a proposed planning aid, not
+an implementation of that host feature.
+
 The previous marketed v0.6 README is preserved as `README-v0.6.md`; `V06-PUBLIC.SHA256SUMS` is the historical v0.6 manifest, whose `README.md` entry refers to that archived document. The v0.7 candidate has its own current `PUBLIC.SHA256SUMS`.
